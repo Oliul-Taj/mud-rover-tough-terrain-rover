@@ -1,0 +1,8 @@
+*.ino
+*.brd
+*.sch
+*.b#*
+*.s#*
+.DS_Store
+Thumbs.db
+~$*

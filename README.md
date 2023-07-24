@@ -1,0 +1,123 @@
+# Mud Rover: A Compact, Low-Fidelity Rover for Tough Terrain
+
+[![Paper](https://img.shields.io/badge/Springer-LNNS%20vol.%20867-blue)](https://doi.org/10.1007/978-981-99-8937-9_9)
+[![DOI](https://img.shields.io/badge/DOI-10.1007%2F978--981--99--8937--9__9-informational)](https://doi.org/10.1007/978-981-99-8937-9_9)
+![Award](https://img.shields.io/badge/Robotronics%201.0%20(2019)-2nd%20Runner--Up-orange)
+![Team](https://img.shields.io/badge/Team-SPARK%2C%20RUET-green)
+
+<p align="center">
+  <img src="images/rover-v3-hero.jpg" width="720" alt="Mud Rover version 3 with manipulator arm">
+</p>
+
+A small, low-cost rover built from off-the-shelf parts that can drive over sand, mud, brick and stone paths, climb slopes and pick up objects with its claw. The project started as Team SPARK's entry for **Robotronics 1.0 (2019)**, where it won **2nd Runner-Up**. We then iterated it through several versions and wrote it up as a peer-reviewed paper.
+
+> **Note:** This is a showcase repo with the paper, photos and design overview. The firmware and PCB source files are kept in a separate private repository.
+
+---
+
+## Publication
+
+**Design Implication of a Compact-Sized, Low-Fidelity Rover for Tough Terrain Exploration**
+Mir Oliul Pasha Taj, Md. Rajibul Hassen
+*Proceedings of the 2nd International Conference on Big Data, IoT and Machine Learning (BIM 2023)*, Lecture Notes in Networks and Systems, vol. 867, pp. 123–138. Springer, Singapore. First online 30 March 2024.
+
+- Published version: https://doi.org/10.1007/978-981-99-8937-9_9
+- Author's accepted manuscript: [paper/Taj_Hassen_BIM2023_Low-Fidelity_Rover_AAM.pdf](paper/Taj_Hassen_BIM2023_Low-Fidelity_Rover_AAM.pdf)
+
+```bibtex
+@inproceedings{taj2024rover,
+  author    = {Taj, Mir Oliul Pasha and Hassen, Md. Rajibul},
+  title     = {Design Implication of a Compact-Sized, Low-Fidelity Rover for Tough Terrain Exploration},
+  booktitle = {Proceedings of the 2nd International Conference on Big Data, IoT and Machine Learning (BIM 2023)},
+  series    = {Lecture Notes in Networks and Systems},
+  volume    = {867},
+  pages     = {123--138},
+  publisher = {Springer, Singapore},
+  year      = {2024},
+  doi       = {10.1007/978-981-99-8937-9_9}
+}
+```
+
+---
+
+## In action
+
+<p align="center">
+  <img src="images/terrain-run.gif" width="520" alt="Rover driving over rough ground">
+</p>
+
+| Climbing | Slope tests | Test arena |
+|---|---|---|
+| <img src="images/climb-test.jpg" width="260"> | <img src="images/slope-tests.jpg" width="260"> | <img src="images/test-arena.jpg" width="260"> |
+
+---
+
+## Versions
+
+<p align="center"><img src="images/rover-versions.jpg" width="760" alt="Rover versions 1 to 3"></p>
+
+| Version 1 | Version 2 | Frame iterations |
+|---|---|---|
+| <img src="images/rover-v1.jpg" width="260"> | <img src="images/rover-v2-field.jpg" width="260"> | <img src="images/frame-iterations.jpg" width="260"> |
+
+- **v1:** Chassis made from 3 mm iron bar, with little shock absorption.
+- **v2 / v3:** Lightweight 5 mm stainless-steel pipe frame with a counter-linked suspension, plus a sealed plastic/wood/plexiglass electronics box for waterproofing.
+- **v3:** The manipulator arm moved from a single degree of freedom to a claw and clamping mechanism, with weight rebalanced off the front.
+
+---
+
+## System design
+
+| Architecture | Block diagram |
+|---|---|
+| <img src="images/system-architecture.png" width="400"> | <img src="images/system-block-diagram.jpg" width="400"> |
+
+<p align="center"><img src="images/communication-system.jpg" width="640" alt="Manual and autonomous communication systems"></p>
+
+- **Control:** A master/slave pair of AVR ATmega microcontrollers linked over I2C. An optional ESP32 high-level unit adds Wi-Fi and vision-based autonomous commands.
+- **Manual control:** An HC-05 Bluetooth module with a mobile app, or a FlySky FS-i6 transmitter with an FS-iA6B receiver (i-Bus).
+- **Drive:** Four 12 V, 300 RPM geared DC motors on BTS7960-class drivers, and 130 × 59 mm rubber/foam wheels.
+- **Power:** A 3S 2200 mAh LiPo, with an LM2596 buck converter giving 5 V for the servos. It runs for more than 45 minutes at full throttle.
+- **Protection:** Humidity and water sensors with a buzzer and LED that warn about leaks.
+
+### Key numbers from the paper
+| Parameter | Value |
+|---|---|
+| Total mass | 3.8 kg |
+| Theoretical top speed (no load) | ~2.04 m/s (7.3 km/h) |
+| Safe drop height | up to 38.5 cm |
+| Battery runtime | more than 45 min at full throttle |
+| Bill of materials | about US $179 (Table 2) |
+
+### Electronics
+
+| Custom PCB versions | PCB layout | Assembled board |
+|---|---|---|
+| <img src="images/pcb-versions.jpg" width="260"> | <img src="images/pcb-layout.jpg" width="260"> | <img src="images/pcb-assembled.png" width="260"> |
+
+<details>
+<summary>ATmega328P pinout reference (credit: <a href="https://github.com/MCUdude/MiniCore">MCUdude/MiniCore</a>)</summary>
+<img src="images/atmega328p-pinout.jpg" width="600">
+</details>
+
+---
+
+## Key findings
+- A lower centre of mass greatly improves stability and traction on slopes.
+- A higher damping factor reduces vibration and protects the rover from damage when it falls.
+- The counter-linked suspension clears larger obstacles and survives drops from raised stages.
+- Horizontal motor placement gives direct wheel coupling but less ground clearance. Vertical motors with bevel gears would trade speed for clearance.
+- These findings led to a fourth version tuned for weight distribution, centre of mass and traction on steep slopes.
+
+---
+
+## Team SPARK, RUET
+<p align="center"><img src="images/team-spark-robots.jpg" width="640" alt="Team SPARK robots"></p>
+
+- **Mir Oliul Pasha Taj**, team lead ([@Oliul-Taj](https://github.com/Oliul-Taj))
+- **Md. Rajibul Hassen**
+
+Department of Electronics & Telecommunication Engineering, Rajshahi University of Engineering & Technology (RUET), Bangladesh.
+
+## License
+The photos, diagrams and text in this repository are © Mir Oliul Pasha Taj and Team SPARK. The paper is shared as the author's accepted manuscript; the version of record is published by Springer Nature. Please cite the paper if you use this work.
