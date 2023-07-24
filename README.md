@@ -104,6 +104,54 @@ Mir Oliul Pasha Taj, Md. Rajibul Hassen
 
 ---
 
+## Control and firmware
+
+The rover runs on two ATmega328P microcontrollers on the custom main board, linked over I2C (A4/A5). The serial pins (D0/D1) are exposed as a header so the controller link can be swapped between a Bluetooth module and an RC receiver.
+
+### Pin map
+| MCU | Arduino pin | Chip pin | Function |
+|---|---|---|---|
+| 1 | D9 | 15 | Claw pull servo |
+| 1 | D10 | 16 | Claw grip servo |
+| 1 | D6 | 12 | Front left motor LPWM |
+| 1 | D11 | 17 | Front left motor RPWM |
+| 1 | D5 | 11 | Front right motor LPWM |
+| 1 | D3 | 5 | Front right motor RPWM |
+| 2 | D6 | 12 | Second-pair left motor LPWM |
+| 2 | D11 | 17 | Second-pair left motor RPWM |
+| 2 | D5 | 11 | Second-pair right motor LPWM |
+| 2 | D3 | 5 | Second-pair right motor RPWM |
+| 1 | D13 | 19 | Status LED |
+
+Each motor driver takes two PWM inputs (LPWM for one direction, RPWM for the other), so a signed speed from -255 to 255 becomes PWM on one pin and zero on the other.
+
+### Two ways to drive it
+- **RC transmitter:** FlySky FS-i6 transmitter with an FS-iA6B receiver in i-Bus mode, read with the [IBusBM](https://github.com/bmellink/IBusBM) library. i-Bus sends all channels over one serial wire, which kept the wiring to the board simple.
+- **Phone over Bluetooth:** an HC-05 module on the same serial pins, with a RemoteXY phone layout: a joystick for driving, plus sliders for top speed, claw grip, claw pull and rotation. This was the first control method we tested.
+
+### How the stick becomes motor speeds
+1. The steering and throttle channels (1000–2000 µs) are shifted and scaled to x and y in -1.0 to 1.0.
+2. The square stick range is mapped onto a circle so that full diagonal doesn't give more than full speed.
+3. (x, y) is converted to polar form (r, φ).
+4. Left and right speeds are r × sin(φ + 45°) and r × sin(φ − 45°), scaled to ±255 and clipped. Pushing straight forward drives both sides equally, and pushing sideways spins the rover in place.
+5. Two auxiliary channels are mapped to 0–180° for the claw pull and grip servos.
+
+### Safety behaviour
+- **Receiver lost:** if no new i-Bus frame arrives after 10 retries, all motors and servos are set to zero.
+- **Failsafe:** the transmitter is set to send 1000 on a switch channel when it loses its link, and the rover stops when it sees that value.
+- **Arm switch:** the motors only run while the arm switch on the transmitter is on.
+- **Status LED:** blinks every 2 s when running, every 1 s when the switch is off, every 0.5 s in failsafe, and very fast when the receiver is disconnected.
+
+Reading i-Bus with a background timer made the servos twitch. Polling it from the main loop instead fixed that.
+
+### Test drives
+- [Test drive with the Bluetooth controller](https://youtu.be/wD_oGHp1pxw)
+- [Test drive with the FlySky controller](https://youtu.be/XKvlyCKd_WU)
+
+The control firmware was written and tuned in June 2022, and the main board layout is dated 14 June 2022.
+
+---
+
 ## Key findings
 - A lower centre of mass greatly improves stability and traction on slopes.
 - A higher damping factor reduces vibration and protects the rover from damage when it falls.
