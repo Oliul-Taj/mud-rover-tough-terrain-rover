@@ -11,6 +11,8 @@
 
 A small, low-cost rover built from off-the-shelf parts that can drive over sand, mud, brick and stone paths, climb slopes and pick up objects with its claw. The project started as Team SPARK's entry for **Robotronics 1.0 (2019)**, where it won **2nd Runner-Up**. We then iterated it through several versions and wrote it up as a peer-reviewed paper.
 
+Built between 2019 and 2023; the paper was written in 2023 and published in March 2024.
+
 > **Note:** This is a showcase repo with the paper, photos and design overview. The firmware and PCB source files are kept in a separate private repository.
 
 ---
