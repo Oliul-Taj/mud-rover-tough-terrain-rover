@@ -161,6 +161,41 @@ The control firmware was written and tuned in June 2022, and the main board layo
 
 ---
 
+## Presentation
+- [Conference presentation (PDF, 17 pages)](docs/mud-rover-presentation.pdf): the team slide with photos was removed.
+
+## Version 3 photos
+| | | | |
+|---|---|---|---|
+| <img src="images/v3/rover-v3-2.jpg" width="200"> | <img src="images/v3/rover-v3-3.jpg" width="200"> | <img src="images/v3/rover-v3-4.jpg" width="200"> | <img src="images/v3/rover-v3-5.jpg" width="200"> |
+| <img src="images/v3/rover-v3-6.jpg" width="200"> | <img src="images/v3/rover-v3-7.jpg" width="200"> | <img src="images/v3/rover-v3-8.jpg" width="200"> | <img src="images/v3/rover-v3-9.jpg" width="200"> |
+
+![Jump test, version 2](images/jump-test-v2.jpg)
+
+## Collages
+| All versions and parts | Rover builds |
+|---|---|
+| <img src="images/collage-all.jpg" width="400"> | <img src="images/collage-rover.jpg" width="400"> |
+
+| Slope tests | Frame builds | PCB builds |
+|---|---|---|
+| <img src="images/collage-slope.jpg" width="260"> | <img src="images/collage-frame.jpg" width="260"> | <img src="images/collage-pcb.jpg" width="260"> |
+
+![PCB before assembly](images/pcb-raw.png)
+
+## Test photos
+| <img src="images/test-photos/test-photo-01.jpg" width="200"> | <img src="images/test-photos/test-photo-02.jpg" width="200"> | <img src="images/test-photos/test-photo-03.jpg" width="200"> | <img src="images/test-photos/test-photo-04.jpg" width="200"> |
+| <img src="images/test-photos/test-photo-05.jpg" width="200"> | <img src="images/test-photos/test-photo-06.jpg" width="200"> | <img src="images/test-photos/test-photo-07.jpg" width="200"> | <img src="images/test-photos/test-photo-08.jpg" width="200"> |
+| <img src="images/test-photos/test-photo-09.jpg" width="200"> | <img src="images/test-photos/test-photo-10.jpg" width="200"> | <img src="images/test-photos/test-photo-11.jpg" width="200"> | <img src="images/test-photos/test-photo-12.jpg" width="200"> |
+| <img src="images/test-photos/test-photo-13.jpg" width="200"> | <img src="images/test-photos/test-photo-14.jpg" width="200"> | <img src="images/test-photos/test-photo-15.jpg" width="200"> | <img src="images/test-photos/test-photo-16.jpg" width="200"> |
+
+## Build and competition photos
+| <img src="images/build-photos/build-photo-01.jpg" width="200"> | <img src="images/build-photos/build-photo-02.jpg" width="200"> | <img src="images/build-photos/build-photo-03.jpg" width="200"> | <img src="images/build-photos/build-photo-04.jpg" width="200"> |
+| <img src="images/build-photos/build-photo-05.jpg" width="200"> | <img src="images/build-photos/build-photo-06.jpg" width="200"> | <img src="images/build-photos/build-photo-07.jpg" width="200"> | <img src="images/build-photos/build-photo-08.jpg" width="200"> |
+| <img src="images/build-photos/build-photo-09.jpg" width="200"> | <img src="images/build-photos/build-photo-10.jpg" width="200"> | <img src="images/build-photos/build-photo-11.jpg" width="200"> |
+
+---
+
 ## Team SPARK, RUET
 <p align="center"><img src="images/team-spark-robots.jpg" width="640" alt="Team SPARK robots"></p>
 
