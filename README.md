@@ -218,3 +218,24 @@ Department of Electronics & Telecommunication Engineering, Rajshahi University o
 
 ## License
 The photos, diagrams and text in this repository are © Mir Oliul Pasha Taj and Team SPARK. The paper is shared as the author's accepted manuscript; the version of record is published by Springer Nature. Please cite the paper if you use this work.
+
+## Repository structure
+```text
+├── docs/
+│   └── mud-rover-presentation.pdf
+├── firmware/
+│   ├── mud_rover/mud_rover.ino
+│   ├── example_hc05/example_hc05.ino
+│   └── ibus_read/ibus_read.ino
+├── hardware/
+│   ├── MC_Pinout.jpg
+│   └── main-board-pcb.pdf
+├── images/
+│   ├── build-photos/            # 11 build photos
+│   ├── test-photos/             # 16 field test photos
+│   ├── v3/                      # 8 v3 rover photos
+│   └── ...                      # Collages, PCB views, architecture diagrams, terrain-run.gif
+├── paper/
+│   └── Taj_Hassen_BIM2023_Low-Fidelity_Rover_AAM.pdf
+└── README.md
+```
