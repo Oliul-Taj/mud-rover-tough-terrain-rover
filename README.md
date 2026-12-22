@@ -13,7 +13,7 @@ A small, low-cost rover built from off-the-shelf parts that can drive over sand,
 
 Built between 2019 and 2023; the paper was written in 2023 and published in March 2024.
 
-> **Note:** This is a showcase repo with the paper, photos and design overview. The firmware and PCB source files are kept in a separate private repository.
+> **Note:** This repo has the paper, photos and design overview, and the control firmware and main board PCB layout in [firmware/](firmware/) and [hardware/](hardware/).
 
 ---
 
@@ -149,6 +149,17 @@ Reading i-Bus with a background timer made the servos twitch. Polling it from th
 - [Test drive with the FlySky controller](https://youtu.be/XKvlyCKd_WU)
 
 The control firmware was written and tuned in June 2022, and the main board layout is dated 14 June 2022.
+
+### Firmware and board files
+| File | What it is |
+|---|---|
+| [firmware/mud_rover/mud_rover.ino](firmware/mud_rover/mud_rover.ino) | Main controller for the FlySky i-Bus receiver: stick mixing, claw servos, failsafe and status LED |
+| [firmware/example_hc05/example_hc05.ino](firmware/example_hc05/example_hc05.ino) | Bluetooth phone control with a RemoteXY layout. The RemoteXY access password is replaced with a placeholder |
+| [firmware/ibus_read/ibus_read.ino](firmware/ibus_read/ibus_read.ino) | Test sketch that prints the i-Bus channel values over serial |
+| [hardware/main-board-pcb.pdf](hardware/main-board-pcb.pdf) | Main board PCB layout (PDF) |
+| [hardware/MC_Pinout.jpg](hardware/MC_Pinout.jpg) | ATmega328P pinout reference (credit: MCUdude/MiniCore) |
+
+The firmware uses the IBusBM, Servo and RemoteXY Arduino libraries.
 
 ---
 
