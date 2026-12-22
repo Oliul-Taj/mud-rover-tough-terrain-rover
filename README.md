@@ -165,7 +165,8 @@ The control firmware was written and tuned in June 2022, and the main board layo
 <p align="center"><img src="images/team-spark-robots.jpg" width="640" alt="Team SPARK robots"></p>
 
 - **Mir Oliul Pasha Taj**, team lead ([@Oliul-Taj](https://github.com/Oliul-Taj))
-- **Md. Rajibul Hassen**
+- **Md. Rajibul Hassen**,
+- **Nazmul Islam Nahin**
 
 Department of Electronics & Telecommunication Engineering, Rajshahi University of Engineering & Technology (RUET), Bangladesh.
 
