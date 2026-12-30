@@ -1,0 +1,22 @@
+name: Compile firmware
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install platformio
+      - run: pio run
+      - name: Build the example sketches
+        run: |
+          for s in examples/example_hc05 examples/ibus_read; do
+            sed -i "s#src_dir = .*#src_dir = firmware/$s#" platformio.ini
+            grep -q RemoteXY platformio.ini || echo '    remotexy/RemoteXY' >> platformio.ini
+            pio run
+          done

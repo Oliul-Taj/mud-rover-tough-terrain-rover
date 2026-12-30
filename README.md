@@ -160,12 +160,24 @@ The control firmware was written and tuned in June 2022, and the main board layo
 | File | What it is |
 |---|---|
 | [firmware/mud_rover/mud_rover.ino](firmware/mud_rover/mud_rover.ino) | Main controller for the FlySky i-Bus receiver: stick mixing, claw servos, failsafe and status LED |
-| [firmware/example_hc05/example_hc05.ino](firmware/example_hc05/example_hc05.ino) | Bluetooth phone control with a RemoteXY layout. The RemoteXY access password is replaced with a placeholder |
-| [firmware/ibus_read/ibus_read.ino](firmware/ibus_read/ibus_read.ino) | Test sketch that prints the i-Bus channel values over serial |
+| [firmware/examples/example_hc05/example_hc05.ino](firmware/examples/example_hc05/example_hc05.ino) | Bluetooth phone control with a RemoteXY layout. The RemoteXY access password is replaced with a placeholder |
+| [firmware/examples/ibus_read/ibus_read.ino](firmware/examples/ibus_read/ibus_read.ino) | Test sketch that prints the i-Bus channel values over serial |
 | [hardware/main-board-pcb.pdf](hardware/main-board-pcb.pdf) | Main board PCB layout (PDF) |
 | [hardware/MC_Pinout.jpg](hardware/MC_Pinout.jpg) | ATmega328P pinout reference (credit: MCUdude/MiniCore) |
 
 The firmware uses the IBusBM, Servo and RemoteXY Arduino libraries.
+
+### Building and uploading
+- Board: Arduino Uno / ATmega328P in the Arduino IDE, or `pio run` with PlatformIO.
+- Libraries: IBusBM 1.1.4 and Servo for `firmware/mud_rover/mud_rover.ino`; RemoteXY and Servo for the Bluetooth example.
+- `firmware/mud_rover/mud_rover.ino` is the main controller (MCU 1) for the FlySky i-Bus receiver. Upload `firmware/examples/example_hc05/example_hc05.ino` instead if you want phone control over Bluetooth.
+- The firmware for the second microcontroller (MCU 2, second motor pair) is not included in this repository.
+
+With PlatformIO:
+
+```bash
+pio run
+```
 
 ---
 
@@ -231,8 +243,9 @@ The photos, diagrams and text in this repository are © Mir Oliul Pasha Taj and 
 │   └── mud-rover-presentation.pdf
 ├── firmware/
 │   ├── mud_rover/mud_rover.ino
-│   ├── example_hc05/example_hc05.ino
-│   └── ibus_read/ibus_read.ino
+│   └── examples/
+│       ├── example_hc05/example_hc05.ino
+│       └── ibus_read/ibus_read.ino
 ├── hardware/
 │   ├── MC_Pinout.jpg
 │   └── main-board-pcb.pdf
