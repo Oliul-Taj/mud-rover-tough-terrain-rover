@@ -17,6 +17,12 @@ Built between 2019 and 2023; the paper was written in 2023 and published in Marc
 
 ---
 
+## Status and comparison
+
+- **Status:** Completed hardware prototype with firmware, PCB files, and published paper ([Springer LNNS vol. 867](https://doi.org/10.1007/978-981-99-8937-9_9)); not a hosted web service.
+- **Collaboration:** Collaboration is invited — open an issue or pull request, or reach out via my [GitHub profile](https://github.com/Oliul-Taj).
+- **Comparison:** Compared to research UGVs like the [Clearpath Jackal](https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/) or indoor ROS platforms like [TurtleBot3](https://github.com/ROBOTIS-GIT/turtlebot3), Mud Rover targets rough-terrain survivability on a published ~$179 BOM (3.8 kg mass, 38.5 cm safe drop height, >45 min full-throttle runtime, custom ATmega328P PCB with FlySky i-BUS control).
+
 ## Publication
 
 **Design Implication of a Compact-Sized, Low-Fidelity Rover for Tough Terrain Exploration**
